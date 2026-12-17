@@ -1,0 +1,132 @@
+// Modelo TechIndustria - Versão Final (alinhada com o SQL Server)
+
+Table Enderecos {
+  EnderecoPK int [pk, increment, not null]
+  CEP char(9) [not null]
+  Logradouro varchar(150)
+  Bairro varchar(150)
+  Cidade varchar(150)
+  Estado char(2)
+}
+
+Table Contatos {
+  ContatoPK int [pk, increment, not null]
+  Telefone varchar(14) [not null]
+  Telefone2 varchar(14)
+  Email varchar(150) [not null]
+  Email2 varchar(150)
+  ContatoPrincipal varchar(150) [not null]
+}
+
+Table Clientes {
+  ClientePK int [pk, increment, not null]
+  Nome varchar(150) [not null]
+  CNPJ char(18) [not null, unique]
+}
+
+Table ClientesEnderecos {
+  ClienteEnderecoPK int [pk, increment, not null]
+  ClienteFK int [not null]
+  EnderecoFK int [not null]
+  Numero varchar(6)
+}
+
+Table ClientesContatos {
+  ClienteContatoPK int [pk, increment, not null]
+  ClienteFK int [not null]
+  ContatoFK int [not null]
+}
+
+Table Fornecedores {
+  FornecedorPK int [pk, increment, not null]
+  Nome varchar(150) [not null]
+  CNPJ char(18) [not null]
+}
+
+Table FornecedoresEnderecos {
+  FornecedorEnderecoPK int [pk, increment, not null]
+  FornecedorFK int [not null]
+  EnderecoFK int [not null]
+  Numero varchar(6)
+}
+
+Table FornecedoresContatos {
+  FornecedorContatoPK int [pk, increment, not null]
+  FornecedorFK int [not null]
+  ContatoFK int [not null]
+}
+
+Table Transportadoras {
+  TransportadoraPK int [pk, increment, not null]
+  Nome varchar(150) [not null]
+  CNPJ char(18) [not null]
+}
+
+Table TransportadorasEnderecos {
+  TransportadoraEnderecoPK int [pk, increment, not null]
+  TransportadoraFK int [not null]
+  EnderecoFK int [not null]
+  Numero varchar(6)
+}
+
+Table TransportadorasContatos {
+  TransportadoraContatoPK int [pk, increment, not null]
+  TransportadoraFK int [not null]
+  ContatoFK int [not null]
+}
+
+Table Funcionarios {
+  FuncionarioPK int [pk, increment, not null]
+  Matricula char(10) [not null, unique]
+  Nome varchar(150) [not null]
+  Cargo varchar(150)
+  Departamento varchar(100)
+  Gestor varchar(150)
+}
+
+Table FuncionariosEnderecos {
+  FuncionarioEnderecoPK int [pk, increment, not null]
+  FuncionarioFK int [not null]
+  EnderecoFK int [not null]
+  Numero varchar(6)
+}
+
+Table FuncionariosContatos {
+  FuncionarioContatoPK int [pk, increment, not null]
+  FuncionarioFK int [not null]
+  ContatoFK int [not null]
+}
+
+Table Maquinas {
+  MaquinaPK int [pk, increment, not null]
+  Patrimonio varchar(10) [not null, unique]
+  NomeMaquina varchar(150) [not null]
+  Fabricante varchar(150) [not null]
+  TipoMaquina varchar(50) [not null]
+  Setor varchar(150) [not null]
+  Responsavel varchar(150)
+}
+
+// Relacionamentos dos Fornecedores
+Ref: FornecedoresEnderecos.FornecedorFK > Fornecedores.FornecedorPK
+Ref: FornecedoresEnderecos.EnderecoFK > Enderecos.EnderecoPK
+Ref: FornecedoresContatos.FornecedorFK > Fornecedores.FornecedorPK
+Ref: FornecedoresContatos.ContatoFK > Contatos.ContatoPK
+
+// Relacionamentos dos Clientes
+Ref: ClientesEnderecos.ClienteFK > Clientes.ClientePK
+Ref: ClientesEnderecos.EnderecoFK > Enderecos.EnderecoPK
+Ref: ClientesContatos.ClienteFK > Clientes.ClientePK
+Ref: ClientesContatos.ContatoFK > Contatos.ContatoPK
+
+// Relacionamentos das Transportadoras
+Ref: TransportadorasContatos.TransportadoraFK > Transportadoras.TransportadoraPK
+Ref: TransportadorasContatos.ContatoFK > Contatos.ContatoPK
+Ref: TransportadorasEnderecos.EnderecoFK > Enderecos.EnderecoPK
+Ref: TransportadorasEnderecos.TransportadoraFK > Transportadoras.TransportadoraPK
+
+// Relacionamentos dos Funcionários
+Ref: FuncionariosEnderecos.EnderecoFK > Enderecos.EnderecoPK
+Ref: FuncionariosEnderecos.FuncionarioFK > Funcionarios.FuncionarioPK
+Ref: FuncionariosContatos.FuncionarioFK > Funcionarios.FuncionarioPK
+Ref: FuncionariosContatos.ContatoFK > Contatos.ContatoPK

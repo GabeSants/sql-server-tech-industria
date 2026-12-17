@@ -1,0 +1,13 @@
+# Arquivos de backup e dados locais do SQL Server
+*.bak
+*.mdf
+*.ldf
+*.ndf
+
+# Configurações locais do VS Code
+.vscode/
+
+# Arquivos temporários do sistema operacional
+Thumbs.db
+Desktop.ini
+.DS_Store
